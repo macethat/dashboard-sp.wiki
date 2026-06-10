@@ -1,44 +1,37 @@
 # Configuración de Supabase
 
-Supabase es un backend como servicio (BaaS) gratuito que proporciona base de datos PostgreSQL, autenticación y API REST.
+Supabase proporciona la base de datos PostgreSQL para el Dashboard de Gestión.
 
-## Activación
+## Estado Actual
 
-1. Crea una cuenta en https://supabase.com (gratis)
-2. Crea un nuevo proyecto
-3. Ve a **SQL Editor** y ejecuta el contenido de \supabase-schema.sql\
-4. Ve a **Project Settings > API**
-5. Copia la \URL\ y \non key\
+? **Conectado y funcionando**
 
-## Configuración en el proyecto
+- **URL:** https://pjgkooanykruagxbkcgp.supabase.co
+- **Tablas:** tasks, projects, tags, connections, reports
+- **Sincronización:** Automática (cada guardado local se replica en la nube)
 
-Edita \shared/config.js\:
+## Cómo funciona
 
-\\\js
-const APP_CONFIG = {
-  supabase: {
-    enabled: true,
-    url: 'https://tu-proyecto.supabase.co',
-    anonKey: 'tu-anon-key'
-  },
-  appName: 'Suplementos Panamá',
-  version: '2.0.0'
-};
-\\\
+El dashboard se conecta directamente desde el navegador a Supabase usando la API REST:
 
-## Sincronización
+1. Cuando los datos cambian (crear/editar/eliminar tareas), se guardan en **localStorage**
+2. Automáticamente se **sincronizan** con Supabase en segundo plano
+3. Al recargar la página, se **restauran** desde Supabase si hay datos
 
-Cuando Supabase está activado:
-- Cada guardado en localStorage se replica automáticamente a Supabase
-- Al cargar la página, los datos se sincronizan desde Supabase
-- Si Supabase no está disponible, el sistema funciona con localStorage
+## ¿Qué pasa si no hay internet?
+
+El dashboard funciona con localStorage como respaldo. Cuando vuelva la conexión, los datos se sincronizan automáticamente.
 
 ## Tablas
 
-| Tabla | Descripción |
-|-------|-------------|
-| \	asks\ | Tareas con estado, prioridad, asignación |
-| \projects\ | Proyectos con responsable y color |
-| \	ags\ | Etiquetas personalizables |
-| \connections\ | Relaciones entre tareas |
-| \eports\ | Informes guardados |
+| Tabla | Descripción | Columnas principales |
+|-------|-------------|---------------------|
+| \	asks\ | Tareas del dashboard | id, name, desc, status, priority, assignee, due_date, project_id, tags, stage, progress, incidents |
+| \projects\ | Proyectos | id, name, desc, start, end, owner, color |
+| \	ags\ | Etiquetas personalizables | id, name, color, desc |
+| \connections\ | Relaciones entre tareas | id, source, target, type, notes |
+| \eports\ | Informes guardados | id, type, date, data |
+
+## Despliegue en GitHub Pages
+
+El dashboard se despliega como sitio estático en GitHub Pages. GitHub Pages + Supabase es una combinación común y gratuita para aplicaciones web.
